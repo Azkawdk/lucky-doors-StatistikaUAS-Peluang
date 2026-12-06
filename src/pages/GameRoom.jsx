@@ -6,7 +6,6 @@ import { REWARDS } from '../data/rewards';
 import { randomReward, drawFromBox } from '../utils/randomReward';
 import { explainDist, explainBox, explainCompound, makeQuiz } from '../utils/explain';
 import { useGameProgress, gameActions } from '../hooks/useGameProgress';
-import { useSettings } from '../hooks/useSettings';
 import { play } from '../utils/sounds';
 import GameHeader from '../components/GameHeader';
 import DoorCard from '../components/DoorCard';
@@ -16,7 +15,7 @@ const init = (level) => ({ attempt: 1, stage: 1, picks: [], opened: null, result
 
 export default function GameRoom() {
   const { id } = useParams(); const level = LEVELS.find((l) => l.id === Number(id));
-  const { progress } = useGameProgress(); const { settings } = useSettings();
+  const { progress } = useGameProgress();
   const [s, setS] = useState(() => init(level)); const timer = useRef();
   useEffect(() => { setS(init(level)); return () => clearTimeout(timer.current); }, [id]); // eslint-disable-line
   const check = useMemo(() => (level ? validateLevel(level) : { valid: false, errors: ['Level tidak ditemukan'] }), [level]);
@@ -41,7 +40,7 @@ export default function GameRoom() {
       const compound = level.stages === 2 && s.stage === 2 ? explainCompound(level, picks) : null;
       gameActions.recordOpen({ levelId: level.id, doorId: door.id, rewardId: reward.id, coins: def.coins });
       setS((x) => ({ ...x, picks, prev: isBox ? { key: reward.id, before0: before } : null, result: { door, reward, exp, compound, quiz: level.quiz ? makeQuiz(reward) : null } }));
-    }, settings.anim ? 950 : 0);
+    }, 950);
   };
   const next = () => {
     const lastStage = s.stage >= level.stages, lastAttempt = s.attempt >= level.attempts;

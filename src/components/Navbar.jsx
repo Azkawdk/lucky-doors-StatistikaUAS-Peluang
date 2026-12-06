@@ -3,7 +3,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { Coins, Sparkles, Menu, X, DoorOpen } from 'lucide-react';
 import { useGameProgress } from '../hooks/useGameProgress';
 import { play } from '../utils/sounds';
-const links = [['/dashboard', 'Dashboard'], ['/levels', 'Level'], ['/guide', 'Panduan Peluang'], ['/settings', 'Pengaturan']];
+const links = [['/dashboard', 'Dashboard'], ['/levels', 'Level'], ['/guide', 'Panduan Peluang']];
 export default function Navbar() {
   const [open, setOpen] = useState(false); const { progress } = useGameProgress();
   const cls = ({ isActive }) => `px-3 py-2 rounded-full text-sm font-bold transition ${isActive ? 'bg-gold/20 text-gold' : 'text-cream/80 hover:text-gold'}`;
