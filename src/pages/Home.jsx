@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Play, BookOpen, Calculator, Dices, Sparkles, GraduationCap } from 'lucide-react';
+import { Play, BookOpen, Calculator, Dices, Sparkles, GraduationCap, Users } from 'lucide-react';
 import { play } from '../utils/sounds';
 
 const Castle = () => (
@@ -19,6 +19,11 @@ const Castle = () => (
 
 export default function Home() {
   const feats = [[Dices, 'Acak berbobot sungguhan', 'Setiap pintu memakai distribusi peluang yang kamu lihat sebelum memilih. Tidak ada kecurangan tersembunyi.'], [Calculator, 'Perhitungan langsung', 'Setiap hasil dijelaskan dengan rumus yang dihitung dari data pintu yang kamu buka.'], [GraduationCap, '5 level bertahap', 'Dari ruang sampel sampai peluang bersyarat, ditutup tantangan gabungan.']];
+  const team = [
+    ['Ardiansyah Kurnia Wardhana', '3125500033'],
+    ['Muhammad Rillo Aditya Azka Saputra', '3125500051'],
+    ['Navaska Tirta Mochti', '3125500056']
+  ];
   return (
     <div>
       <section className="relative isolate flex min-h-[88vh] flex-col items-center justify-center overflow-hidden px-4 pb-48 pt-16 text-center">
@@ -40,6 +45,25 @@ export default function Home() {
         <h2 className="text-center font-display text-3xl font-black gold-text">Tentang Game</h2>
         <p className="mx-auto mt-3 max-w-2xl text-center font-body text-cream/85">Jelajahi ruangan sihir, pilih pintu, dan lihat bagaimana peluang bekerja. Semua koin dan XP bersifat fiktif, hanya untuk belajar.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">{feats.map(([I, t, d]) => <div key={t} className="panel p-5"><I className="text-gold" size={28} /><h3 className="mt-3 font-display text-lg font-bold">{t}</h3><p className="mt-1 text-sm text-cream/80">{d}</p></div>)}</div>
+      </section>
+      <section className="relative mx-auto max-w-5xl px-4 pb-16">
+        <div className="panel p-6 sm:p-8">
+          <div className="flex items-center justify-center gap-2 text-center">
+            <Users className="text-gold" size={24} />
+            <h2 className="font-display text-2xl font-black gold-text">Kelompok 8</h2>
+          </div>
+          <ol className="mt-5 grid gap-3 md:grid-cols-3">
+            {team.map(([name, nrp], i) => (
+              <li key={nrp} className="flex items-start gap-3 rounded-xl border border-gold/20 bg-black/25 p-4">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold/20 font-display text-sm font-black text-gold">{i + 1}</span>
+                <div>
+                  <p className="font-bold text-cream">{name}</p>
+                  <p className="mt-0.5 text-xs font-semibold text-violet">NRP {nrp}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     </div>
   );
